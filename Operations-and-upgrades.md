@@ -18,12 +18,11 @@ release** workflow on `main`. Tags use the UTC date (`YYYY-MM-DD`), followed
 by `.2`, `.3`, and so on for additional releases on the same day. The full
 release ZIP is a GitHub Release asset. Installed servers do not need Git.
 
-An existing unversioned installation must first be upgraded manually from an
-official ZIP, preserving `config.local.php` and private storage, and must apply
-pending migrations. Keep the package's `release-manifest.json` with its files.
-Back up and verify the database and files first. The updater refuses modified
-or missing managed files, conflicting migration checksums, and unversioned
-installations; resolve these issues manually rather than deleting the manifest.
+An existing unversioned installation must first complete the
+[one-time manual upgrade](Upgrade-an-existing-installation). The updater refuses
+modified or missing managed files, conflicting migration checksums, and
+unversioned installations; resolve these issues manually rather than deleting
+the manifest.
 
 Once configured as described in [Installation and configuration](Installation-and-configuration),
 checks run during site-admin activity, normally at most every six hours and

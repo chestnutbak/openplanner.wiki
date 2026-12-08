@@ -5,6 +5,9 @@ differences. A basic installation requires PHP 8.1 or later with PDO MySQL,
 mbstring and SimpleXML, and MySQL 8 or MariaDB 10.2 or later. PHP extensions
 including OpenSSL and network support are needed for optional features.
 
+Already running OpenPlanner? Follow [Upgrade an existing installation](Upgrade-an-existing-installation)
+instead of the new-installation steps below.
+
 1. Provision a private MySQL database and a database user with permissions to
    create and alter its tables.
 2. Deploy an official full release ZIP to a PHP-capable web server. Configure
