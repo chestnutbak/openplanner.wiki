@@ -40,19 +40,16 @@ An admin explicitly chooses **Install update**. The server downloads the
 latest stable GitHub asset, verifies its size, GitHub SHA-256 digest and
 individual file hashes, then enters maintenance mode, backs up files and
 database, replaces managed files and applies migrations. Users receive HTTP 503
-during maintenance. Backups are retained in a randomly named `update-*`
-directory inside the private update directory. Maintain your own retention
-policy and test restores; backups contain sensitive data. The built-in
+during maintenance. The built-in
 database backup supports InnoDB base tables only, not views, triggers,
 stored routines or events. The files backup rejects symbolic links. If a
 built-in backup fails, no update is applied; an admin can explicitly choose
 to skip it after arranging a verified external backup. Skipping carries a
 risk of permanent data loss.
 
-### Temporary storage in staging
+### Temporary storage
 
-The `staging` branch changes update storage; this behavior is not in the
-2026-12-08 release. It no longer requires a configured update directory.
+Starting with 2026-12-08.2, updates do not require a configured update directory.
 PHP's system temporary directory must be writable and outside the application
 and public document roots, with host permissions restricting access to the
 PHP account. The application root must also be writable for the persistent
@@ -69,12 +66,6 @@ contains the temporary directory name, and server logs contain its full path.
 System temporary storage can be cleared by the host or on reboot, so it is
 not durable backup storage: keep a separately verified backup before updating.
 
-To recover a failed staging-version update, first block visitors using host
-access controls, especially when restoring older code that does not honor the
-new marker. Restore the database and application files from the same backup;
-only then remove `.openplanner-maintenance` from the application root and
-reopen access. The temporary backup, if still available, contains
-`database.sql` and `files.zip`; use the database restore precautions below.
 The older `updates.private_dir` / `UPDATE_PRIVATE_DIR` setting is still honored
 for legacy maintenance locks during transition. After a successful transition
 and when no legacy recovery is in progress, remove that setting if desired.
@@ -82,10 +73,12 @@ Backups created by the older updater are not automatically deleted.
 
 ### Recovering an interrupted update
 
-The following describes the 2026-12-08 release's private-directory updater.
 MySQL DDL is not generally transactional. If an update fails after changes
-begin, or is interrupted, maintenance remains active. Check private server
-logs for the `update-*` work directory. Restore **both** the database and the
+begin, or is interrupted, maintenance remains active. First block visitors
+using host access controls, especially when restoring older code that does not
+honor the new marker. Check the application-root `.openplanner-maintenance`
+marker and private server logs for the temporary work directory. Restore
+**both** the database and the
 application files from the same pre-update backup (or a verified provider
 snapshot); do not assume replacing the code alone reverses migrations.
 For the built-in `database.sql`, import into a fresh empty database and point
@@ -93,9 +86,11 @@ the restored application configuration at it, or use a full database restore
 that clears all existing tables first. Importing over the failed database can
 leave new tables from partially applied migrations behind. Restore `files.zip`
 to the application directory, removing files introduced by the failed update.
-Once both restores are verified, remove `openplanner-maintenance` from the
-private update directory to bring the site back online. If backups were skipped,
-use the external backup. Never expose the private directory through the web.
+Once both restores are verified, remove `.openplanner-maintenance` from the
+application root to bring the site back online. If backups were skipped or
+temporary files are gone, use the external backup. The original 2026-12-08
+release instead uses `openplanner-maintenance` in its configured private update
+directory; preserve that marker during its recovery.
 
 For manual upgrades, deploy code without overwriting local configuration or
 private data, then run pending migrations using `php migrate.php` or **Admin >

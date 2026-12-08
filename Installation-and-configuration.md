@@ -41,12 +41,12 @@ The optional song source defaults to `https://worshipdb.asia`; set
 or `osd.token` private. Imported songs are local copies; local edits do not
 modify the source. See `config.local.php.example` for additional options.
 
-For release updates, enable PHP cURL and ZIP, make the application files
-writable by PHP, and configure an existing private writable directory outside
-both the application and every public document root. Set
-`updates.private_dir` in `config.local.php` or `UPDATE_PRIVATE_DIR` in the
-environment. Restrict its permissions: update packages and backups can contain
-private configuration, account data and sessions. Scheduled checks also need
+For release updates, enable PHP cURL and ZIP and make the application files
+writable by PHP. PHP's system temporary directory must be writable and outside
+the application and public document roots, with host permissions restricting
+access to the PHP account. Temporary update files can contain private
+configuration, account data and sessions. No separate update directory needs
+to be configured. Scheduled checks also need
 `updates.check_token` or `UPDATE_CHECK_TOKEN`, a secret of at least 32 random
 characters. Local configuration takes precedence over environment variables.
 See [Operations and upgrades](Operations-and-upgrades) for scheduler setup,

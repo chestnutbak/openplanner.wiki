@@ -69,8 +69,8 @@ do this safely.
 
 ## Enable later updates
 
-Configure a writable private update directory outside the application and all
-public document roots, and enable PHP cURL and ZIP. See
+Enable PHP cURL and ZIP and ensure PHP's system temporary directory is private,
+writable and outside the application and public document roots. See
 [Installation and configuration](Installation-and-configuration) for the
 configuration names and [Operations and upgrades](Operations-and-upgrades)
 for scheduled checks, notifications, backups and recovery. Update checks also
