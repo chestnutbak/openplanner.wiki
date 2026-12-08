@@ -47,10 +47,9 @@ shell access are not required.
    `config.local.php`, private storage, credentials, or other local data.
    Transfer files without modifying their contents. Preserve the existing
    database and its connection settings.
-3. Apply all pending migrations using **Admin > System > Database migrations**,
-   or run `php migrate.php` if shell access is available. The browser
-   `migrate.php` form is another option when `migrate_token` is configured;
-   use HTTPS and keep the token private. Migration `021_release_updates`
+3. Apply all pending migrations by running `php migrate.php` if shell access
+   is available. The browser `migrate.php` form is another option when
+   `migrate_token` is configured; use HTTPS and keep the token private. Migration `021_release_updates`
    must be applied for the updater. Check the migration results and server
    logs for errors or checksum warnings. Never rerun first-admin setup or
    rewrite an already-applied migration.

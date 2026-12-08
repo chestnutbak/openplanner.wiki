@@ -39,8 +39,9 @@ The endpoint only checks; it never installs a release.
 An admin explicitly chooses **Install update**. The server downloads the
 latest stable GitHub asset, verifies its size, GitHub SHA-256 digest and
 individual file hashes, then enters maintenance mode, backs up files and
-database, replaces managed files and applies migrations. Users receive HTTP 503
-during maintenance. The built-in
+database, replaces managed files and applies pending release migrations. Existing
+installed migrations must already be applied before an update can start.
+Users receive HTTP 503 during maintenance. The built-in
 database backup supports InnoDB base tables only, not views, triggers,
 stored routines or events. The files backup rejects symbolic links. If a
 built-in backup fails, no update is applied; an admin can explicitly choose
@@ -93,9 +94,10 @@ release instead uses `openplanner-maintenance` in its configured private update
 directory; preserve that marker during its recovery.
 
 For manual upgrades, deploy code without overwriting local configuration or
-private data, then run pending migrations using `php migrate.php` or **Admin >
-System > Database migrations**. New installations can also run migrations via
-`migrate.php` and the configured token.
+private data, then run pending migrations using `php migrate.php`. For hosts
+without shell access, the `migrate.php` browser form also works with a configured
+token; use HTTPS and keep the token private. The same methods support new
+installations. Some older releases also provide Admin System migration controls.
 
 Migration files are applied in order and recorded in `schema_migrations`.
 Applied migrations must not be rewritten; add a new numbered migration instead.
