@@ -1,7 +1,7 @@
 # Operations and upgrades
 
-These instructions describe the current `staging` branch; check the version
-you deploy for differences.
+These instructions describe the latest release; check older versions for
+differences.
 
 ## Notifications
 
@@ -13,9 +13,7 @@ configured server capabilities; enabling a subscription is a user action.
 
 ## Release updates
 
-The updater described here is on `staging`; it is not available in a release
-until those changes are promoted and an official package is published. Official
-releases are published on GitHub through the manually dispatched **Create
+Official releases are published on GitHub through the manually dispatched **Create
 release** workflow on `main`. Tags use the UTC date (`YYYY-MM-DD`), followed
 by `.2`, `.3`, and so on for additional releases on the same day. The full
 release ZIP is a GitHub Release asset. Installed servers do not need Git.

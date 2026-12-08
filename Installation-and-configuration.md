@@ -1,7 +1,7 @@
 # Installation and configuration
 
-These instructions describe the `staging` branch; check the version you deploy
-for differences. A basic installation requires PHP 8.1 or later with PDO MySQL,
+These instructions describe the latest release; check older versions for
+differences. A basic installation requires PHP 8.1 or later with PDO MySQL,
 mbstring and SimpleXML, and MySQL 8 or MariaDB 10.2 or later. PHP extensions
 including OpenSSL and network support are needed for optional features.
 
